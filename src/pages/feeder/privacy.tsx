@@ -20,8 +20,9 @@ export const Head = () => (
 )
 
 const Privacy = () => (
-  <FeederPage title="Privacy Policy" lastUpdated="25 November 2026">
+  <FeederPage title="Privacy Policy" lastUpdated="29 November 2026">
     <Callout>
+      {/* TODO(Kriss): check this wording is still true. Each household's data is now described as "separated on the server", which may mean households share a server. */}
       <P>
         Feeder is a private household meal planner, food log and shopping list.
         It is built and run by me, Kriss Wiltshire, as an individual developer.
@@ -32,6 +33,7 @@ const Privacy = () => (
 
     <Section>
       <H2>Who this covers</H2>
+      {/* TODO(Kriss): check "self-hosted for that household" is still true (see the note at the top of the page). */}
       <P>
         This policy covers the Feeder Android app, the Feeder web app (including
         the installable browser version) and the server they talk to. Feeder is
@@ -81,6 +83,13 @@ const Privacy = () => (
         <li>
           <strong>Integration tokens (optional):</strong> tokens the household
           creates for a Home Assistant connection or a calendar feed.
+        </li>
+        <li>
+          <strong>Sign-in and account history:</strong> a log of sign-ins and
+          account events (for example sign-in, password change, data download,
+          device added). It records the kind of event, the time and the network
+          address. It is kept for up to one year and then removed, and it is
+          removed with the account at the 30-day purge.
         </li>
       </UL>
     </Section>
@@ -170,6 +179,7 @@ const Privacy = () => (
       </P>
 
       <H3>Self-hosted server</H3>
+      {/* TODO(Kriss): check this is still true: "the server that runs Feeder for your household" and "not pooled with other households". */}
       <P>
         Your household's data lives on the server that runs Feeder for your
         household. It is not pooled with other households.
@@ -209,6 +219,13 @@ const Privacy = () => (
         (Google), which receives a device token and the notification content.
         On the web app, alerts use your browser's standard web push service.
       </P>
+      <P>
+        The app can also send phone alerts about security events on your own
+        account: a new phone set up for fingerprint sign-in, two-factor turned
+        off, password changed or reset, new recovery codes, data downloaded,
+        account deleted, and repeated failed sign-ins. They say only what kind
+        of event it was, and never include an address.
+      </P>
 
       <H3>Food databases</H3>
       <P>
@@ -223,6 +240,21 @@ const Privacy = () => (
         , USDA food data and UK food composition tables. These lookups send what
         you searched for or scanned (such as a food name or barcode), not your
         account details.
+      </P>
+
+      <H3>Password check</H3>
+      <P>
+        When a new password is set, it is checked against{" "}
+        <A
+          href="https://haveibeenpwned.com/Privacy"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Pwned Passwords (Have I Been Pwned)
+        </A>
+        . Only the first five characters of its SHA-1 hash are sent, so the
+        password itself never leaves the server. The check is skipped if the
+        service is down.
       </P>
 
       <H3>Integrations you set up</H3>
@@ -244,8 +276,18 @@ const Privacy = () => (
         <InternalLink to="/feeder/delete-account">
           how to delete your account
         </InternalLink>
-        . Copies held in server backups, if the household keeps any, may remain
-        until those backups are rotated out.
+        . Database backups are taken nightly and kept for 14 days, so a deleted
+        account can remain in a backup for up to 14 days after the purge.
+      </P>
+    </Section>
+
+    <Section>
+      <H2>Fingerprint and face sign-in</H2>
+      <P>
+        On the phone apps, fingerprint or face sign-in is optional and off
+        until you switch it on. The phone keeps a long random sign-in token in
+        its secure storage, and the server keeps only a hash of it. Fingerprint
+        and face data never leave the phone.
       </P>
     </Section>
 
@@ -254,7 +296,9 @@ const Privacy = () => (
       <P>
         Passwords are stored as hashes. Sign-in uses sessions that can be
         ended, and the app and server are accessed over encrypted connections.
-        Access to the server is limited to the person running it. This is a
+        Access to the server is limited to the person running it. Each
+        household's data is separated on the server, and the database itself
+        limits every request to the signed-in household and person. This is a
         personal project, not a certified security programme, and no system is
         perfectly secure. If I become aware of a breach affecting your data I
         will tell the affected household.
@@ -265,9 +309,13 @@ const Privacy = () => (
       <H2>Your rights</H2>
       <P>
         You can ask to see the personal data held about you, to have it
-        corrected, to have a copy of it, and to have it deleted. Where the app
-        offers an export, you can use it directly; otherwise email me and I
-        will provide your data. You can delete your account yourself in the app
+        corrected, to have a copy of it, and to have it deleted. You can
+        download everything held about you from the app under Household,
+        Account, Your data, "Download my data". It includes your household
+        data, workouts, weights, steps and sleep, recipe notes, timers,
+        connected apps, notification settings, app sign-ins and API tokens, and
+        never includes passwords, keys or other people's data. For anything
+        else, email me and I will provide your data. You can delete your account yourself in the app
         or by asking me. If you are in the UK you can also complain to the
         Information Commissioner's Office at{" "}
         <A href="https://ico.org.uk" target="_blank" rel="noopener noreferrer">

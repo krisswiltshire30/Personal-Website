@@ -19,7 +19,7 @@ export const Head = () => (
 )
 
 const DeleteAccount = () => (
-  <FeederPage title="Delete your account" lastUpdated="25 November 2026">
+  <FeederPage title="Delete your account" lastUpdated="29 November 2026">
     <Callout>
       <P>
         This page explains how to delete your Feeder account and its data.
@@ -32,40 +32,51 @@ const DeleteAccount = () => (
       <H2>Delete in the app</H2>
       <OL>
         <li>Sign in to Feeder (Android app or web app).</li>
-        <li>Open Settings, then Account / Security.</li>
-        <li>Choose Delete account.</li>
-        <li>Confirm when asked.</li>
+        <li>Open Household.</li>
+        <li>Choose Account, then Your data.</li>
+        <li>Choose "Delete my account".</li>
+        <li>
+          Enter your password when asked (and a two-factor code if two-factor
+          is on).
+        </li>
       </OL>
       <P>
-        Your account is marked as deleted straight away and you will be signed
-        out. This is a "soft delete": the data is taken out of use immediately
-        and is then permanently purged after about 30 days (this is the
-        intended practice).
+        You are then signed out of every device. The account is removed for
+        good after 30 days, and during those 30 days it can't be used to sign
+        in.
       </P>
     </Section>
 
     <Section>
       <H2>Before you delete</H2>
       <P>
-        Deletion cannot be fully undone once the purge has happened. If you want
-        a copy of your data first, use the export in the app if it is available
-        to you, or email me and I will send you a copy (see below).
+        Deletion cannot be fully undone once the purge has happened. You can
+        download everything first in the app under Household, Account, Your
+        data, "Download my data". Or email me and I will send you a copy (see
+        below).
       </P>
     </Section>
 
     <Section>
       <H2>What is removed</H2>
+      <P>At the purge, 30 days after deletion, the following is removed:</P>
       <UL>
-        <li>Your account: email address, password hash and sign-in sessions.</li>
+        <li>
+          Your account: email address, password hash, sign-in sessions and app
+          sign-ins.
+        </li>
         <li>
           Your personal data: food log, weight, goals and macros, your optional
-          private log, and any supplement or medication schedules you entered.
+          private log, and any supplement or medication schedules you entered,
+          as well as your recipe notes, workouts, weights, steps and sleep.
         </li>
         <li>
           Your notification registrations (Android device token and web push
           subscription) and any integration or calendar feed tokens you
-          created.
+          created, including connected-app tokens, your calendar feed address
+          and API tokens.
         </li>
+        <li>Your sign-in and account history.</li>
         <li>
           Any Health Connect data Feeder stored for you. (Data held in Health
           Connect itself stays on your phone; manage it in Android's Health
@@ -74,17 +85,17 @@ const DeleteAccount = () => (
       </UL>
       <P>
         Shared household content, such as recipes, shopping lists and meal
-        plans, belongs to the household and may stay available to the other
-        members if they continue to use Feeder. If you want the whole household
+        plans, belongs to the household and stays for the other members. If you
+        are the only member, the whole household is removed with your account.
+        If you want the whole household
         and all of its data removed, including children's profiles, say so in
         your request and I will delete it.
       </P>
       <P>
         Content you sent to an AI provider or to Firebase for a feature you
         used is handled under those providers' terms as described in the{" "}
-        <InternalLink to="/feeder/privacy">privacy policy</InternalLink>. Copies
-        in server backups, if any exist, may remain until those backups rotate
-        out.
+        <InternalLink to="/feeder/privacy">privacy policy</InternalLink>.
+        Backups can hold your data for up to 14 days after the purge.
       </P>
     </Section>
 

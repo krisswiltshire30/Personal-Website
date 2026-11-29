@@ -18,7 +18,7 @@ export const Head = () => (
 )
 
 const Terms = () => (
-  <FeederPage title="Terms of Service" lastUpdated="25 November 2026">
+  <FeederPage title="Terms of Service" lastUpdated="29 November 2026">
     <Section>
       <P>
         These terms cover your use of Feeder, a private household meal planner,
@@ -59,6 +59,14 @@ const Terms = () => (
       <UL>
         <li>You need an account to use Feeder, and must give a valid email address.</li>
         <li>Keep your password private. You are responsible for activity on your account.</li>
+        <li>
+          You are responsible for keeping your sign-in details safe. If you
+          lose a phone, use the in-app option to sign out of other devices.
+        </li>
+        <li>
+          The app may send you alerts about the security of your own account.
+          You can turn app alerts off in your phone's settings.
+        </li>
         <li>
           Only adults should create accounts. Children's profiles are managed by
           an adult in the household.
