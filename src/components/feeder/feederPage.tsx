@@ -149,24 +149,39 @@ export const ContactLink = () => (
   <A href={`mailto:${FEEDER_CONTACT_EMAIL}`}>{FEEDER_CONTACT_EMAIL}</A>
 )
 
+export interface LegalNavLink {
+  to: string
+  label: string
+}
+
 interface FeederPageProps {
   title: string
   lastUpdated: string
   children: React.ReactNode
+  brand?: string
+  links?: LegalNavLink[]
+  navLabel?: string
 }
 
-const links = [
+const feederLinks: LegalNavLink[] = [
   { to: "/feeder/privacy", label: "Privacy policy" },
   { to: "/feeder/terms", label: "Terms of service" },
   { to: "/feeder/delete-account", label: "Delete account" },
 ]
 
-const FeederPage = ({ title, lastUpdated, children }: FeederPageProps) => (
+const FeederPage = ({
+  title,
+  lastUpdated,
+  children,
+  brand = "Feeder",
+  links = feederLinks,
+  navLabel = "Feeder pages",
+}: FeederPageProps) => (
   <Page>
-    <Brand>Feeder</Brand>
+    <Brand>{brand}</Brand>
     <Title>{title}</Title>
     <Updated>Last updated: {lastUpdated}</Updated>
-    <SubNav aria-label="Feeder pages">
+    <SubNav aria-label={navLabel}>
       {links.map(link => (
         <SubNavLink key={link.to} to={link.to}>
           {link.label}
